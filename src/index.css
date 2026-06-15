@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #185FA5;
+  --color-primary-light: #E6F1FB;
+  --color-primary-dark: #0C447C;
+  --color-ok-bg: #EAF3DE;
+  --color-ok-text: #3B6D11;
+  --color-warn-bg: #FAEEDA;
+  --color-warn-text: #854F0B;
+  --color-err-bg: #FCEBEB;
+  --color-err-text: #A32D2D;
+}
+
+/* ── Theme tokens ─────────────────────────────────────── */
+:root {
+  --bg-page:    #f5f5f5;
+  --bg-card:    #ffffff;
+  --bg-input:   #ffffff;
+  --bg-muted:   #f3f4f6;
+  --bg-muted2:  #f9fafb;
+  --border:     #e5e7eb;
+  --text-1:     #1f2937;
+  --text-2:     #6b7280;
+  --text-3:     #9ca3af;
+  --nav-bg:     #ffffff;
+  --nav-border: #e5e7eb;
+}
+
+[data-theme="dark"] {
+  --bg-page:    #0f1117;
+  --bg-card:    #1c1f2a;
+  --bg-input:   #252836;
+  --bg-muted:   #252836;
+  --bg-muted2:  #1c1f2a;
+  --border:     #2e3347;
+  --text-1:     #f1f3f9;
+  --text-2:     #9aa0b4;
+  --text-3:     #5a6175;
+  --nav-bg:     #1c1f2a;
+  --nav-border: #2e3347;
+}
+
+/* Apply tokens to page + root */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg-page);
+  color: var(--text-1);
+  transition: background 0.2s, color 0.2s;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100svh;
+  max-width: 430px;
+  margin: 0 auto;
+  background: var(--bg-page);
+}
+
+input, select, textarea, button {
+  font-family: inherit;
+}
+
+/* Safe area for iPhone notch/home bar */
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.safe-top    { padding-top: env(safe-area-inset-top, 0px); }
+
+/* ── Dark-mode overrides for Tailwind utility classes ── */
+[data-theme="dark"] .bg-white          { background-color: var(--bg-card) !important; }
+[data-theme="dark"] .bg-gray-50        { background-color: var(--bg-muted2) !important; }
+[data-theme="dark"] .bg-gray-100       { background-color: var(--bg-muted) !important; }
+[data-theme="dark"] .border-gray-100   { border-color: var(--border) !important; }
+[data-theme="dark"] .border-gray-200   { border-color: var(--border) !important; }
+[data-theme="dark"] .text-gray-800     { color: var(--text-1) !important; }
+[data-theme="dark"] .text-gray-700     { color: var(--text-1) !important; }
+[data-theme="dark"] .text-gray-600     { color: var(--text-2) !important; }
+[data-theme="dark"] .text-gray-500     { color: var(--text-2) !important; }
+[data-theme="dark"] .text-gray-400     { color: var(--text-3) !important; }
+[data-theme="dark"] .text-gray-300     { color: var(--text-3) !important; }
+
+/* inputs + selects */
+[data-theme="dark"] input:not([type="date"]),
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background-color: var(--bg-input) !important;
+  color: var(--text-1) !important;
+  border-color: var(--border) !important;
+}
+[data-theme="dark"] input[type="date"] {
+  background-color: var(--bg-input) !important;
+  color: var(--text-1) !important;
+  border-color: var(--border) !important;
+  color-scheme: dark;
+}
+
+/* bottom nav */
+[data-theme="dark"] nav.fixed {
+  background-color: var(--nav-bg) !important;
+  border-color: var(--nav-border) !important;
+}
+
+/* shadow softening in dark mode */
+[data-theme="dark"] .shadow-sm { box-shadow: 0 1px 6px rgba(0,0,0,0.4) !important; }
